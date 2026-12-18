@@ -33,7 +33,7 @@ const mongoURL = isProd
     "mongodb://127.0.0.1:27017/pixora";
 
 const MongoDBStore = MongoDB(session);
-const store = new MongoDBStore({
+const store = new MongoDBStore({  
   uri: mongoURL,
   collection: "sessions",
 });
