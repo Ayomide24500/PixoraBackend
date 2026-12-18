@@ -145,7 +145,6 @@ const registerUser = (req, res, next) => __awaiter(void 0, void 0, void 0, funct
             data: {
                 user: sanitizeUser(createdUser),
                 providerProfile,
-                token,
                 emailDispatched: emailResult.sent,
                 emailConfigured: emailResult.configured,
             },
@@ -224,7 +223,6 @@ const loginUser = (req, res, next) => __awaiter(void 0, void 0, void 0, function
             data: {
                 user: sanitizeUser(user),
                 providerProfile,
-                token,
             },
         });
     }
@@ -623,7 +621,7 @@ const changePassword = (req, res, next) => __awaiter(void 0, void 0, void 0, fun
             success: true,
             status: enums_1.Http.Ok,
             message: "Password updated successfully",
-            data: { token },
+            data: { user: sanitizeUser(user) },
         });
     }
     catch (error) {

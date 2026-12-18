@@ -168,7 +168,6 @@ export const registerUser = async (
       data: {
         user: sanitizeUser(createdUser),
         providerProfile,
-        token,
         emailDispatched: emailResult.sent,
         emailConfigured: emailResult.configured,
       },
@@ -264,7 +263,6 @@ export const loginUser = async (
       data: {
         user: sanitizeUser(user),
         providerProfile,
-        token,
       },
     });
   } catch (error: unknown) {
@@ -743,7 +741,7 @@ export const changePassword = async (
       success: true,
       status: Http.Ok,
       message: "Password updated successfully",
-      data: { token },
+      data: { user: sanitizeUser(user) },
     });
   } catch (error: unknown) {
     next(error);

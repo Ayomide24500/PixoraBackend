@@ -66,6 +66,22 @@ const server = http_1.default.createServer(exports.app);
 const port = Number(process.env.PORT) || 8080;
 exports.app.set("etag", "weak");
 exports.app.set("trust proxy", 1);
+exports.app.use((0, cors_1.default)({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
+    credentials: true,
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+        "x-device-name",
+        "x-paystack-signature",
+    ],
+    methods: ["GET", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
+}));
 exports.app.use((0, compression_1.default)({
     level: 6,
     filter: (req, res) => {
@@ -93,22 +109,6 @@ exports.app.use((0, express_session_1.default)({
 exports.app.use(passport_1.default.initialize());
 exports.app.use(passport_1.default.session());
 exports.app.use((0, hpp_1.default)());
-exports.app.use((0, cors_1.default)({
-    origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
-            return callback(null, true);
-        }
-        return callback(new Error(`Origin ${origin} not allowed by CORS`));
-    },
-    credentials: true,
-    allowedHeaders: [
-        "Content-Type",
-        "Authorization",
-        "x-device-name",
-        "x-paystack-signature",
-    ],
-    methods: ["GET", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
-}));
 exports.app.use((0, cookie_parser_1.default)(process.env.SESSION_SECRET || "pixora-local-session-secret"));
 exports.app.use((0, helmet_1.default)());
 exports.app.use((0, morgan_1.default)(isProd ? "combined" : "dev"));

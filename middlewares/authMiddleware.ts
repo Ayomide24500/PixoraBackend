@@ -32,6 +32,9 @@ export const setAuthCookie = (res: Response, token: string) => {
     httpOnly: true,
     secure: isProd,
     sameSite: isProd ? "none" : "lax",
+    path: "/",
+    // Keep the cross-site session available in browsers that partition third-party cookies.
+    partitioned: isProd,
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 };
@@ -42,6 +45,8 @@ export const clearAuthCookie = (res: Response) => {
     httpOnly: true,
     secure: isProd,
     sameSite: isProd ? "none" : "lax",
+    path: "/",
+    partitioned: isProd,
   });
 };
 

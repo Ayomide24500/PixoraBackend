@@ -63,6 +63,25 @@ app.set("etag", "weak");
 app.set("trust proxy", 1);
 
 app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+    },
+    credentials: true,
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "x-device-name",
+      "x-paystack-signature",
+    ],
+    methods: ["GET", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
+  }),
+);
+
+app.use(
   compression({
     level: 6,
     filter: (req: Request, res: Response): boolean => {
@@ -96,25 +115,6 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(hpp());
-
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error(`Origin ${origin} not allowed by CORS`));
-    },
-    credentials: true,
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization",
-      "x-device-name",
-      "x-paystack-signature",
-    ],
-    methods: ["GET", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
-  }),
-);
 
 app.use(
   cookieParser(process.env.SESSION_SECRET || "pixora-local-session-secret"),
